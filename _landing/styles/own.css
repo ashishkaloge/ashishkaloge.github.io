@@ -1,0 +1,302 @@
+/* The last screen of the Maps page. Words beside a photograph of a framed print. The
+   poster lies exactly over the white sheet in the picture and takes its light. */
+.own {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.own__words {
+  display: contents;
+}
+
+.own__words > * {
+  margin-inline: var(--gutter);
+}
+
+.own .headline {
+  color: var(--text);
+  font-size: clamp(1.375rem, 7vw, 2.75rem);
+}
+
+.own__words > .text-link {
+  justify-self: start;
+  margin-bottom: 1.5rem;
+}
+
+.own__room {
+  position: relative;
+  display: grid;
+  margin: 0;
+}
+
+.own__wall {
+  position: relative;
+  overflow: clip;
+  height: min(100vw, 38svh);
+  container-type: size;
+}
+
+.own__steps,
+.own__words > .text-link {
+  order: 1;
+}
+
+.own__view {
+  --size: max(100cqw, 105.88cqh);
+
+  position: absolute;
+  top: 0;
+  left: clamp(100cqw - var(--size), 50cqw - var(--size) * 0.4526, 0px);
+  width: var(--size);
+  aspect-ratio: 1800 / 1700;
+}
+
+.own__view picture,
+.own__view picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.own__print {
+  position: absolute;
+  display: grid;
+  mix-blend-mode: multiply;
+  inset: 13.360% 34.574% 30.019% 25.319%;
+}
+
+.own__print img {
+  width: 100%;
+  height: 100%;
+  grid-area: 1 / 1;
+}
+
+.own__credit {
+  padding: 0.375rem var(--gutter) 0;
+  color: var(--text-3);
+  font-size: 0.75rem;
+}
+
+.own__steps {
+  display: grid;
+  gap: clamp(0.75rem, 2svh, 1.5rem);
+  max-width: 34rem;
+  padding: 0;
+  color: var(--text-2);
+  counter-reset: step;
+  list-style: none;
+}
+
+.own__steps > li {
+  display: grid;
+  gap: 0.625rem;
+  counter-increment: step;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+}
+
+.own__steps > li::before {
+  color: var(--text-3);
+  content: counter(step);
+  font-variant-numeric: tabular-nums;
+}
+
+.own__steps > li > * {
+  grid-column: 2;
+}
+
+.own__steps > li > p {
+  color: var(--text);
+}
+
+.own__pick {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.own__place,
+.own__styles {
+  display: grid;
+  align-items: center;
+  gap: 0.375rem 1rem;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+}
+
+.own__place span,
+.own__styles legend {
+  color: var(--text-3);
+  font-size: var(--fs-small);
+}
+
+.own__place input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--br-1);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.own__place input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.own__styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.own__styles legend {
+  width: 4.75rem;
+  padding: 0;
+  margin-inline-end: 0.5rem;
+  float: inline-start;
+}
+
+.own__style {
+  position: relative;
+  display: block;
+  width: 2.125rem;
+  cursor: pointer;
+}
+
+.own__style img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--line);
+  transition: translate var(--fast) var(--ease);
+}
+
+.own__style:hover img {
+  translate: 0 -2px;
+}
+
+.own__style:has(:checked)::after {
+  position: absolute;
+  height: 2px;
+  background: var(--ground);
+  content: "";
+  inset: calc(100% + 0.25rem) 0 auto;
+}
+
+.own__style:has(:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.own__ask code {
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.own__ask b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* On a phone the seven posters speak for themselves. */
+@media (max-width: 30rem) {
+  .own {
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .own__wall {
+    height: min(100vw, 34svh);
+  }
+
+  .own__steps,
+  .own__steps .own__ask code {
+    font-size: 0.9375rem;
+  }
+
+  .own__credit {
+    padding-top: 0.125rem;
+  }
+
+  .own__credit > span {
+    display: none;
+  }
+}
+
+/* All styles stand in one row in a narrow column, so their name is only for screen readers. */
+@media (max-width: 30rem), (min-width: 46rem) and (max-width: 63.99rem) {
+  .own__styles {
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .own__styles legend {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 45.99rem) {
+  .own__wall {
+    height: min(80vw, 58svh);
+  }
+}
+
+@media (min-width: 46rem) and (min-height: 36rem) {
+  .own {
+    min-height: calc(100svh - var(--header-h) - var(--footer-h));
+    align-items: center;
+    padding: 0;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+
+  .own__words {
+    display: grid;
+    width: 100%;
+    gap: clamp(0.625rem, 2svh, 1.75rem);
+    padding-block: clamp(0.25rem, 1svh, 1.25rem);
+    padding-inline: max(var(--gutter), (100vw - var(--max-w)) / 2 + var(--gutter)) 0;
+  }
+
+  .own__words > * {
+    margin: 0;
+  }
+
+  .own .headline {
+    font-size: clamp(2rem, min(3.7vw, 6.4svh), 3.5rem);
+  }
+
+  .own__room,
+  .own__wall {
+    height: 100%;
+  }
+
+  .own__credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.25rem 0.625rem;
+    background: var(--bg);
+  }
+}
+
+@media (pointer: coarse) {
+  .own__credit a {
+    display: inline-block;
+    padding-block: 0.3125rem;
+  }
+
+  .own__styles label {
+    padding-bottom: 0.25rem;
+  }
+}

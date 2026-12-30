@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Ashish Kaloge, a borehole log of his work</title>
+<meta name="description" content="Drag a sampler down a drill hole through my work, from today to my civil engineering degree. One month is one metre of depth.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ashishkaloge.github.io/about/">
+<meta property="og:site_name" content="Ashish Kaloge">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Ashish Kaloge, a borehole log of his work">
+<meta property="og:description" content="Drag a sampler down a drill hole through my work, from today to my civil engineering degree. One month is one metre of depth.">
+<meta property="og:url" content="https://ashishkaloge.github.io/about/">
+<meta property="og:image" content="https://ashishkaloge.github.io/_landing/assets/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white train crosses a steel arch bridge by night, above a small lit town and a river. Ashish Kaloge. I build software. My degree is in civil engineering.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" data-scheme="dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-scheme="light">
+<link rel="icon" href="../_landing/assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="../_landing/assets/favicon.svg?v=981850179a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../_landing/assets/apple-touch-icon.png">
+<link rel="preload" href="../_landing/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../_landing/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../_landing/js/theme-init.js?v=84d36e83a2"></script>
+<link rel="stylesheet" href="../_landing/styles/tokens.css?v=14bd5b15e2">
+<link rel="stylesheet" href="../_landing/styles/reset.css?v=67b052e6d9">
+<link rel="stylesheet" href="../_landing/styles/primitives.css?v=133470e5e3">
+<link rel="stylesheet" href="../_landing/styles/components.css?v=a9b91457c2">
+<link rel="stylesheet" href="../_landing/styles/scene.css?v=08d488279c">
+<link rel="stylesheet" href="../_landing/styles/ground.css?v=84c0ce7f5b">
+<script src="../_landing/js/kit.js?v=b38831dd7d" defer></script>
+<script src="../_landing/js/site.js?v=1be2c247b0" defer></script>
+<script src="../_landing/js/scene.js?v=9f0294c783" defer></script>
+<script src="../_landing/js/data/ground.js?v=b1de0b46ad" defer></script>
+<script src="../_landing/js/figures/ground.js?v=8644253fd0" defer></script>
+<!-- /head -->
+</head>
+<body>
+<!-- header -->
+<a class="skip-link" href="#main">Skip to the content</a>
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="site-mark" href="../"><svg class="site-mark__sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21.5 20h-19z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="14.4" r="1.9" fill="currentColor"/></svg><span>Ashish Kaloge</span></a>
+    <nav class="site-nav" aria-label="Main"><a href="../work/">Work</a><a href="../maps/">Maps</a><a href="../about/" aria-current="page">About</a><a href="../contact/">Contact</a></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<!-- /header -->
+<main id="main">
+<!-- The figure reads its layers, dates and N values from this markup, so change facts only here. Without JavaScript it is a readable log. -->
+<section class="stage ground" id="ground" aria-labelledby="ground-title">
+  <div class="scene" data-figure="ground" data-assets="../_landing/assets/ground/">
+    <picture class="scene__still">
+      <source data-scheme="dark" media="(prefers-color-scheme: dark) and ((orientation: portrait) or (max-height: 30rem))" srcset="../_landing/assets/ground/still-tall-night.webp">
+      <source data-scheme="dark" media="(prefers-color-scheme: dark)" srcset="../_landing/assets/ground/still-wide-night.webp">
+      <source media="(orientation: portrait), (max-height: 30rem)" srcset="../_landing/assets/ground/still-tall-day.webp">
+      <img src="../_landing/assets/ground/still-wide-day.webp" width="1920" height="1907" fetchpriority="high" alt="The ground cut open like a cake. From the top there is grass, made ground with broken bricks, pale sand, rounded gravel, dark peat, a very thick layer of brown clay and black rock. A drill hole goes down through all of it, and beside the hole a concrete leg of a bridge goes down through every layer and into the same rock.">
+    </picture>
+  </div>
+  <div class="container stage__text ground__words">
+    <h1 class="headline" id="ground-title">What is under all this?<em>I drilled a hole to find out.</em></h1>
+    <p class="lead">Each layer is a period of my work, and a thicker layer took longer. <span class="ground__hint">Drag the sampler down the hole or press a layer.</span></p>
+    <div class="ground__desk">
+      <button class="button button-dark" type="button" data-ground-step="-1">Layer above</button>
+      <button class="button button-light" type="button" data-ground-step="1">Layer below</button>
+      <button class="ground__more" type="button" data-ground-notes aria-expanded="false" aria-controls="ground-notes">How to read the log</button>
+      <p class="visually-hidden" role="status" data-ground-status></p>
+    </div>
+    <ol class="ground__layers" id="ground-layers">
+      <li class="ground__layer" id="borelog-maps" data-soil="fill">
+        <p class="ground__period"><span data-period><time datetime="2026-10">October</time> to <time datetime="2026-12">December 2026</time></span> <span class="ground__soil">Made ground</span></p>
+        <h2 class="heading">Maps, reviews and a game</h2>
+        <p>Most of my public work is in this layer. Of my 298 public commits, 246 are here.</p>
+        <dl class="ground__dates">
+          <div>
+            <dt><time datetime="2026-12-26">26 December</time></dt>
+            <dd>Version 0.1.2 of <a class="text-link" href="https://github.com/ashishkaloge/agent-cost-guard">Agent Cost Guard</a> and <a class="text-link" href="https://github.com/ashishkaloge/agent-policy-map">Agent Policy Map</a> went up on npm.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-10-28">28 October</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/battle-of-intelligence">Battle of Intelligence</a> went up on GitHub. Claude and GPT play five original games, and code decides who wins.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-10-24">24 October</time></dt>
+            <dd>Three of my tools went up on npm on the same day. They are <a class="text-link" href="https://github.com/ashishkaloge/agent-cost-guard">Agent Cost Guard</a>, <a class="text-link" href="https://github.com/ashishkaloge/agent-policy-map">Agent Policy Map</a> and <a class="text-link" href="https://github.com/ashishkaloge/code-review-council">Code Review Council</a>.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-10-18">18 October</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/map-design">Map Design</a> began. It makes city map posters and turns data files into maps.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-10-08">8 October</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/code-review-council">Code Review Council</a> began. It reviews a code change, and a second reviewer checks what the first one found.</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="ground__layer" id="borelog-launch" data-soil="sand">
+        <p class="ground__period"><span data-period><time datetime="2026-09">September 2026</time></span> <span class="ground__soil">Sand</span></p>
+        <h2 class="heading">Velator opened to the public</h2>
+        <dl class="ground__dates">
+          <div>
+            <dt><time datetime="2026-09-21">21 September</time></dt>
+            <dd>I opened <a class="text-link" href="https://velator.ai/">Velator</a> to everyone. It turns a trading idea in plain English into a strategy that you can see and supervise.</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="ground__layer" id="borelog-guards" data-soil="gravel">
+        <p class="ground__period"><span data-period><time datetime="2026-07">July</time> and <time datetime="2026-08">August 2026</time></span> <span class="ground__soil">Gravel</span></p>
+        <h2 class="heading">Guards for AI agents</h2>
+        <dl class="ground__dates">
+          <div>
+            <dt><time datetime="2026-08-09">9 August</time></dt>
+            <dd>The <a class="text-link" href="https://tradign.com/">Tradign calculators</a> followed. They work out position size, margin and fees for crypto futures.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-07-19">19 July</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/agent-cost-guard">Agent Cost Guard</a> and <a class="text-link" href="https://github.com/ashishkaloge/agent-policy-map">Agent Policy Map</a> both began on this day. The first has a list of cloud commands that can add a cost and asks for approval before a coding agent runs one. The second shows which instructions apply to a file.</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="ground__layer" id="borelog-first" data-soil="peat">
+        <p class="ground__period"><span data-period><time datetime="2026-05">May</time> and <time datetime="2026-06">June 2026</time></span> <span class="ground__soil">Peat</span></p>
+        <h2 class="heading">First public repositories</h2>
+        <dl class="ground__dates">
+          <div>
+            <dt><time datetime="2026-06-04">4 June</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/production-launch-prompts">Production Launch Prompts</a> began. It is a checklist and 21 prompts for reviewing an app before launch.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-05">May</time></dt>
+            <dd>Five invited people tested <a class="text-link" href="https://velator.ai/">Velator</a>.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-05-02">2 May</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/awesome-agentic-engineering">Awesome Agentic Engineering</a> began. It is a curated guide to AI coding agents.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2026-05-01">1 May</time></dt>
+            <dd><a class="text-link" href="https://github.com/ashishkaloge/coding-agent-guidelines">Coding Agent Guidelines</a> began. These are short rules that help a coding agent understand first, change less and check its work.</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="ground__layer" id="borelog-private" data-soil="clay">
+        <p class="ground__period"><span data-period><time datetime="2025-02-19">19 February 2025</time> to <time datetime="2026-04">April 2026</time></span> <span class="ground__soil">Stiff clay</span></p>
+        <h2 class="heading">Velator, built in private</h2>
+        <p>This layer took the longest. More than fourteen months passed between the idea and my first public repository. The code is private, so there is no N value here.</p>
+        <dl class="ground__dates">
+          <div>
+            <dt><time datetime="2025-12">December 2025</time></dt>
+            <dd>The first complete version of <a class="text-link" href="https://velator.ai/platform/about/">Velator</a> was ready for my own daily use.</dd>
+          </div>
+          <div>
+            <dt><time datetime="2025-02-19">19 February 2025</time></dt>
+            <dd>The idea came. A person should be able to describe a trading idea, see how it works and keep control of it.</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="ground__layer" id="borelog-bedrock" data-soil="rock">
+        <p class="ground__period"><span data-period>Bedrock</span> <span class="ground__soil">Rock</span></p>
+        <h2 class="heading">Civil engineering degree</h2>
+        <p>My degree is in civil engineering. The drill stops here, and everything above rests on it.</p>
+      </li>
+    </ol>
+    <div class="ground__notes" id="ground-notes">
+      <h2 class="heading">How to read the log</h2>
+      <p>Ground level is <time datetime="2026-12-29" data-ground>29 December 2026</time>. One metre of depth is one month. Made ground is the usual British name for ground that people put there, and in India it is often called filled up soil. On a real log, N is the number of hammer blows that drive a steel sampler through the last 30 centimetres of a 45 centimetre drive. More blows mean harder ground.</p>
+      <table class="ground__table">
+        <caption>Here, N is the number of commits I made to my public repositories in the month. Velator’s own code is private and is not counted.</caption>
+        <thead>
+          <tr><th scope="col">Month</th><th scope="col">N value</th><th scope="col">Repositories</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><time datetime="2026-12">December 2026</time></th><td data-n>95</td><td>10</td></tr>
+          <tr><th scope="row"><time datetime="2026-11">November 2026</time></th><td data-n>2</td><td>1</td></tr>
+          <tr><th scope="row"><time datetime="2026-10">October 2026</time></th><td data-n>149</td><td>12</td></tr>
+          <tr><th scope="row"><time datetime="2026-09">September 2026</time></th><td data-n>11</td><td>4</td></tr>
+          <tr><th scope="row"><time datetime="2026-08">August 2026</time></th><td data-n>18</td><td>7</td></tr>
+          <tr><th scope="row"><time datetime="2026-07">July 2026</time></th><td data-n>16</td><td>6</td></tr>
+          <tr><th scope="row"><time datetime="2026-06">June 2026</time></th><td data-n>4</td><td>1</td></tr>
+          <tr><th scope="row"><time datetime="2026-05">May 2026</time></th><td data-n>3</td><td>2</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Before May 2026</th><td colspan="2" data-none>No value. I had no public repositories.</td></tr>
+        </tfoot>
+      </table>
+      <p class="ground__key">In the samples column, a line is an event with an exact date. An open box means that only the month is known.</p>
+    </div>
+  </div>
+</section>
+</main>
+<!-- footer -->
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <p class="site-footer__name">Ashish Kaloge <em>Civil engineer by degree.</em></p>
+    <nav class="site-footer__links" aria-label="Elsewhere"><a href="mailto:ashishkaloge.dev@gmail.com">ashishkaloge.dev@gmail.com</a><a href="https://github.com/ashishkaloge">GitHub</a><a href="https://velator.ai/">Velator</a><a href="https://inclineltd.com/">Incline</a></nav>
+    <button class="site-footer__motion" type="button" data-motion-toggle hidden>Stop the motion</button>
+  </div>
+</footer>
+<!-- /footer -->
+</body>
+</html>

@@ -1,0 +1,513 @@
+/* A dam and a gate that a visitor lifts. The picture stands on the bottom of its
+   box, so the chute and the water always show. */
+
+.gate__view {
+  --focus: 64% 100%;
+}
+
+/* The gate in the picture can be pressed as well as the button in the desk. */
+.gate__grip {
+  position: absolute;
+  z-index: 2;
+  width: 7rem;
+  height: 7rem;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.gate:not([data-state="waits"]) .gate__grip {
+  display: none;
+}
+
+/* The name of the small pipe, while a command goes through it. */
+.gate__tag {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease);
+}
+
+.gate__tag span {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--br-2);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.gate[data-state="passes"] .gate__tag {
+  opacity: 1;
+}
+
+/* On a phone the pipe is near the left edge. */
+@media (orientation: portrait) and (max-width: 37.49rem) {
+  .gate__tag span {
+    right: auto;
+    left: -2rem;
+  }
+}
+
+/* The words stand on the empty sky, left of the far hills and above the lamps
+   of the road. */
+@media (max-height: 60rem) and (min-width: 46rem) {
+  .gate .stage__text {
+    padding-top: 2.25rem;
+  }
+}
+
+@media (max-height: 52rem) and (min-width: 60rem) {
+  .gate .stage__text {
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-height: 52rem) and (min-width: 70rem) {
+  .gate .lead {
+    max-width: 39em;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-height: 47rem) and (min-width: 70rem) {
+  .gate .stage__text {
+    gap: 0.625rem;
+    padding-top: 1rem;
+  }
+}
+
+/* Without scripts a table stands below, and the picture keeps its height. */
+@media (orientation: landscape) and (min-height: 32.01rem) {
+  .gate:has(.gate__table:not([hidden])) {
+    grid-template-rows: minmax(min(70svh, 44vw), 1fr) auto;
+  }
+}
+
+/* The picture for phones is taller than wide, and all others are wider than tall.
+   So the still picture and the live one always show the same part. */
+@media (orientation: portrait) {
+  .gate {
+    min-height: 0;
+    grid-template-rows: min(98vw, 100svh - var(--header-h) - 20rem) auto;
+  }
+
+  .gate .lead {
+    max-width: 24em;
+    text-wrap: balance;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 37.49rem) {
+  .gate {
+    min-height: calc(100svh - var(--header-h));
+    grid-template-rows: minmax(116vw, 1fr) auto;
+  }
+
+  .gate .lead {
+    max-width: none;
+  }
+
+  .gate__view {
+    --focus: 50% 100%;
+  }
+}
+
+@media (max-height: 32rem) and (orientation: landscape) {
+  .gate {
+    grid-template-rows: minmax(26rem, 1fr) auto;
+  }
+
+  .gate .stage__text {
+    padding-top: 1rem;
+  }
+}
+
+/* On a phone the question fits in one line. */
+@media (max-width: 34rem) {
+  .gate .stage__text {
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+  }
+
+  .gate .headline {
+    font-size: clamp(1.5rem, 7.3vw, 2rem);
+  }
+
+  .gate .lead {
+    line-height: 1.5;
+  }
+}
+
+/* The desk. First the jobs and the field, then the answer with the two buttons.
+   The parts follow the same order on every screen. */
+.gate__desk {
+  display: grid;
+  align-items: center;
+  gap: 0.625rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.gate__ask,
+.gate__reply {
+  display: contents;
+}
+
+.gate__ask[hidden],
+.gate__reply[hidden],
+.gate__table[hidden] {
+  display: none;
+}
+
+.gate__table,
+.gate__desk .stage__foot {
+  grid-column: 1 / -1;
+}
+
+/* The table for visitors without scripts. */
+.gate__table {
+  width: 100%;
+  max-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.gate__table caption {
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.gate__table :is(th, td) {
+  padding: 0.375rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: start;
+}
+
+.gate__table thead th {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.gate__table tr > :last-child {
+  padding-inline-start: 1rem;
+  white-space: nowrap;
+}
+
+.gate__table code {
+  font-size: 0.8125rem;
+}
+
+.gate__jobs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gate__jobs p {
+  margin-inline-end: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gate__jobs .button,
+.gate__own .button {
+  min-height: 2.75rem;
+  padding-inline: clamp(0.75rem, 1vw, 0.875rem);
+  font-size: 0.875rem;
+}
+
+.gate__jobs [aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--surface-2);
+}
+
+/* A long command makes the field grow upwards over the picture, so nothing in
+   the desk moves. */
+.gate__own {
+  display: flex;
+  width: clamp(17rem, 100vw - 63rem, 27rem);
+  height: 2.75rem;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.gate__own textarea {
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  max-height: 13rem;
+  padding: 0.6875rem 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--br-2);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+.gate__own textarea[data-short] {
+  overflow: hidden;
+  white-space: pre;
+}
+
+.gate__own textarea::placeholder {
+  color: var(--text-3);
+  font-family: var(--font);
+  opacity: 1;
+}
+
+.gate__answer {
+  display: grid;
+  align-items: start;
+  gap: 0.125rem 1.5rem;
+  grid-template-columns: fit-content(42%) minmax(0, 1fr);
+}
+
+/* The longest of the known answers keeps its place without being seen, so the
+   picture has the same size whatever the tool says. */
+.gate__wish,
+.gate__verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gate__wish::before,
+.gate__wish::after,
+.gate__verdict::after {
+  visibility: hidden;
+}
+
+.gate__wish::before {
+  grid-area: 1 / 1;
+  content: attr(data-wish);
+}
+
+.gate__wish::after {
+  grid-area: 2 / 1;
+  content: attr(data-line);
+  font-family: var(--font-mono);
+}
+
+.gate__verdict::after {
+  grid-area: 2 / 1;
+  content: attr(data-reason);
+}
+
+.gate__wish p,
+.gate__title {
+  grid-area: 1 / 1;
+}
+
+.gate__wish code,
+.gate__reason {
+  grid-area: 2 / 1;
+}
+
+.gate__answer:focus {
+  outline: none;
+}
+
+.gate__title {
+  font-weight: 600;
+}
+
+.gate__wish code,
+.gate__reason,
+.gate__wish::after,
+.gate__verdict::after {
+  margin-top: 0.125rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.gate__desk code {
+  font-family: var(--font-mono);
+}
+
+.gate__wish code,
+.gate__wish::after {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.gate__wish code {
+  max-height: 6.25rem;
+  overflow: auto;
+}
+
+.gate__wish code[data-more] {
+  mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+}
+
+.gate__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.gate:not([data-state="waits"]) .gate__actions {
+  visibility: hidden;
+}
+
+.gate__limits {
+  max-width: 62em;
+  flex: 1 1 24rem;
+}
+
+/* With less room the field stands where the two buttons were, because a command
+   that waits needs an answer first. The answer has one column, and the command
+   stands beside the wish if both fit in one line. */
+@media (max-width: 79.99rem) {
+  .gate__answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gate__wish {
+    align-items: baseline;
+    column-gap: 0.75rem;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .gate__wish code,
+  .gate__wish::after {
+    grid-area: 1 / 2;
+  }
+
+  .gate__jobs {
+    grid-column: 1 / -1;
+  }
+
+  .gate__own,
+  .gate__actions {
+    width: 18rem;
+    grid-area: 2 / 2;
+  }
+
+  .gate[data-state="waits"] .gate__own {
+    visibility: hidden;
+  }
+}
+
+/* The pressed button says the wish too. */
+@media (max-width: 63.99rem) {
+  .gate__wish {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gate__wish::before {
+    content: none;
+  }
+
+  .gate__wish p {
+    position: absolute;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .gate__wish code,
+  .gate__wish::after {
+    margin-top: 0;
+    grid-area: 1 / 1;
+  }
+}
+
+@media (max-width: 58rem) {
+  .gate__jobs {
+    display: grid;
+    gap: 0.375rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gate__jobs p {
+    grid-column: 1 / -1;
+  }
+
+  .gate__limits {
+    flex: 1 0 100%;
+  }
+}
+
+@media (max-width: 46rem) {
+  .gate__desk {
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gate__jobs .button {
+    min-height: 3rem;
+    padding-inline: 0.125rem;
+    font-size: clamp(0.75rem, 3.15vw, 0.875rem);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .gate__wish code,
+  .gate__reason,
+  .gate__wish::after,
+  .gate__verdict::after {
+    margin-top: 0;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+
+  .gate__own,
+  .gate__actions {
+    width: 100%;
+    grid-area: auto / 1;
+  }
+
+  .gate__actions .button {
+    flex: 1;
+  }
+
+  .gate__own,
+  .gate__actions {
+    grid-row: 3;
+  }
+
+  .gate__desk .stage__foot {
+    gap: 0 0.75rem;
+    justify-content: space-between;
+  }
+
+  .gate__limits {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .gate__desk .stage__foot > :last-child {
+    margin: 0;
+  }
+}
+
+/* The note for engineers opens on the dark trees at the left, so that the gate
+   and the answer stay in sight. */
+@media (min-width: 64rem) and (min-height: 30rem) {
+  .gate__desk {
+    position: relative;
+  }
+
+  .gate .stage__foot,
+  .gate .engineer {
+    position: static;
+  }
+
+  .gate .engineer__note {
+    left: var(--gutter);
+  }
+}

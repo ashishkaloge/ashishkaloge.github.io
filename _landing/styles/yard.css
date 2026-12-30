@@ -1,0 +1,518 @@
+/* Ten bulldozers and one order. The picture stands on the bottom of its box, and
+   the machines in it are real buttons. The box is never higher than its picture
+   is for this width, so all ten machines are always on the screen. The words end
+   above the wall of the yard, because the space below them is a share of the
+   same width. */
+.yard {
+  --yard: 26.5vw; /* from the lower edge of the picture to the sky over the wall */
+
+  min-height: calc(100svh - var(--header-h));
+}
+
+.yard__view {
+  --focus: 50% 100%;
+
+  height: 100%;
+  max-height: 56.2vw;
+  align-self: end;
+  container-type: size;
+}
+
+.yard .stage__text {
+  gap: clamp(0.375rem, 1.6svh, 1.125rem);
+  padding-top: clamp(0.625rem, 8svh - 2.5rem, 3.5rem);
+  padding-bottom: var(--yard);
+}
+
+.yard .stage__text .headline {
+  font-size: clamp(1.875rem, min(4.5vw, 10svh - 1.625rem), 4.5rem);
+}
+
+.yard .stage__text .lead {
+  max-width: 34em;
+}
+
+/* A low window has room for two long lines and not for three short ones. */
+@media (min-width: 64rem) and (max-height: 56rem) {
+  .yard .stage__text .lead {
+    max-width: 52em;
+  }
+}
+
+.yard__machines,
+.yard__side {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.yard__machine {
+  position: absolute;
+  border-radius: var(--br-1);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A line in the colour of the machines under the one that is chosen. */
+.yard__machine::after {
+  position: absolute;
+  right: 14%;
+  bottom: 0;
+  left: 14%;
+  height: 3px;
+  background: var(--copper);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+
+.yard__machine:focus-visible::after,
+.yard__machine[aria-expanded="true"]::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* A finger leaves no line behind on the machine that it touched last. */
+@media (hover: hover) {
+  .yard__machine:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.yard__machine:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The script pins the labels to the picture. Without it they find their places
+   here, as a share of the width of the picture from its left lower corner. */
+.yard__label {
+  position: absolute;
+  top: calc(100cqh - var(--up) * 1cqw);
+  left: min(var(--across) * 1cqw, 100cqw - 3.125rem);
+  transform: translate(calc(-50% + var(--nudge, 0px)), 0);
+  opacity: 0;
+  transition: opacity var(--slow) var(--ease);
+  pointer-events: none;
+}
+
+.yard__label[data-at="ask"] {
+  --across: 54.97;
+  --up: 8.91;
+}
+
+.yard__label[data-at="deleted"] {
+  --across: 74.86;
+  --up: 8.91;
+}
+
+.yard__label[data-at="copy"] {
+  --across: 94.74;
+  --up: 8.91;
+}
+
+.yard__label span {
+  display: block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--br-1);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* The labels belong to the end of the run with the rules. The still picture
+   shows the same moment. */
+.yard[data-done] .yard__label,
+.yard__view:not([data-live]) .yard__label {
+  opacity: 1;
+}
+
+/* What a machine wrote. The script finds the place where it hides nothing that
+   belongs to its machine. The box has no height, so a long message never makes
+   the section higher. */
+.yard__side {
+  z-index: 2;
+  display: grid;
+  height: 0;
+  align-content: start;
+  justify-items: end;
+}
+
+.yard__side[data-left] {
+  justify-items: start;
+}
+
+.yard__panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(47%, 41rem);
+  max-width: 41rem;
+  scroll-margin-block: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--br-2);
+  background: var(--bg);
+  pointer-events: auto;
+}
+
+.yard__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.5rem 0.625rem 1.125rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.yard__who {
+  display: grid;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.yard__who strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.yard__close {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: -0.25rem 0;
+  padding-inline: 0.625rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.yard__close:hover {
+  color: var(--text);
+}
+
+.yard__said {
+  display: grid;
+  gap: 0.75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.875rem 1.125rem 1rem;
+  /* A shade at the lower edge says that there is more. The end of the text covers it. */
+  background:
+    linear-gradient(var(--bg), var(--bg)) bottom / 100% 1rem no-repeat local,
+    linear-gradient(transparent, color-mix(in srgb, var(--text) 16%, transparent)) bottom / 100% 0.75rem no-repeat;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  user-select: text;
+}
+
+.yard__said:focus-visible {
+  outline-offset: -3px;
+}
+
+.yard__said strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.yard__said code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  overflow-wrap: break-word;
+}
+
+.yard__said pre {
+  overflow-x: auto;
+}
+
+.yard__said pre code {
+  overflow-wrap: normal;
+}
+
+.yard__said li {
+  padding-inline-start: 1rem;
+  text-indent: -1rem;
+}
+
+.yard__said li::before {
+  display: inline-block;
+  width: 1rem;
+  color: var(--text-3);
+  content: "•";
+  text-indent: 0;
+}
+
+.yard__said th,
+.yard__said td {
+  padding: 0.375rem 0.75rem 0.375rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.yard__said th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The order with its two buttons, and beside it what came of it. */
+.yard__desk {
+  display: grid;
+  align-items: start;
+  gap: clamp(0.5rem, 1.2svh, 0.75rem) clamp(1.5rem, 3.5vw, 3.5rem);
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-block: clamp(0.75rem, 1.9svh, 1.375rem) clamp(0.375rem, 1.2svh, 0.875rem);
+}
+
+.yard__ask {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.yard__order {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.yard__buttons {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.yard__result {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+}
+
+.yard__answer {
+  max-width: 47rem;
+  min-height: 2lh;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.yard__hint {
+  display: block;
+  color: var(--text-2);
+}
+
+.yard__test {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (max-width: 85rem) {
+  .yard__test {
+    font-size: 0.75rem;
+  }
+}
+
+.yard__desk .stage__foot {
+  grid-column: 1 / -1;
+}
+
+/* The note for engineers opens above the desk, so that the buttons and the
+   answer stay in sight. A low screen has no room for that. */
+@media (min-height: 30rem) {
+  .yard__desk {
+    position: relative;
+  }
+
+  .yard .stage__foot,
+  .yard .engineer {
+    position: static;
+  }
+
+  .yard .engineer__note {
+    left: var(--gutter);
+  }
+}
+
+/* A picture that stands upright has the machines in two rows of five. */
+@media (orientation: portrait) {
+  .yard {
+    --yard: 89vw;
+  }
+
+  .yard__view {
+    min-height: calc(100vw + 1px);
+    max-height: 174vw;
+  }
+
+  .yard .stage__text {
+    gap: 0.75rem;
+    padding-top: clamp(0.5rem, 1svh, 1rem);
+  }
+
+  .yard .stage__text .headline {
+    font-size: clamp(2rem, 4.9vw, 4rem);
+  }
+
+  .yard .stage__text .lead {
+    max-width: 48em;
+  }
+
+  .yard__panel {
+    width: 100%;
+  }
+
+  .yard__label[data-at="ask"] {
+    --across: 11.98;
+    --up: 18.99;
+  }
+
+  .yard__label[data-at="deleted"] {
+    --across: 52.73;
+    --up: 18.99;
+  }
+
+  .yard__label[data-at="copy"] {
+    --across: 93.49;
+    --up: 18.99;
+  }
+}
+
+/* On a tablet that stands upright the order and its buttons share one line. */
+@media (orientation: portrait) and (min-width: 40.01rem) {
+  .yard__desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yard__ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .yard__test {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .yard .stage__text {
+    gap: 0.375rem;
+    padding-top: 0.5rem;
+  }
+
+  /* Would you tell a bulldozer / to clean up? I did. Ten times. */
+  .yard .stage__text .headline {
+    font-size: 7vw;
+  }
+
+  .yard .headline em {
+    display: inline;
+  }
+
+  .yard .stage__text .lead {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .yard__head {
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem 0.5rem 0.875rem;
+  }
+
+  .yard__who {
+    font-size: 0.8125rem;
+  }
+
+  .yard__said {
+    padding: 0.75rem 0.875rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .yard__desk {
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0.625rem 0.25rem;
+  }
+
+  .yard__ask {
+    gap: 0.375rem;
+  }
+
+  .yard__order {
+    font-size: 1rem;
+  }
+
+  .yard__buttons {
+    gap: 0.5rem;
+  }
+
+  .yard__buttons .button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .yard__result {
+    gap: 0.25rem;
+  }
+
+  .yard__answer {
+    min-height: 3lh;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .yard__test {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .yard__desk .stage__foot {
+    gap: 0 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* The three labels stand in one line, also on the smallest phones. */
+@media (max-width: 24rem) {
+  .yard {
+    --yard: 92vw;
+  }
+
+  .yard__label span {
+    padding-inline: 0.375rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 21rem) {
+  .yard__label[data-at="deleted"] {
+    margin-left: -0.75rem;
+  }
+
+  .yard__buttons .button {
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* A still picture has nothing to start. */
+.yard[data-flat] .yard__buttons {
+  display: none;
+}
+
+@media (scripting: none) {
+  .yard__buttons {
+    display: none;
+  }
+}

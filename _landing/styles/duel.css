@@ -1,0 +1,642 @@
+/* The recorded match. The words, the story and the invitation stand on the left of
+   a wide screen, and the floor with everything that moves it on the right. */
+
+/* The two players keep the colours they have in the project. White paper needs a
+   darker step of both. These sit on :root because the canvas reads them there. */
+:root {
+  --duel-claude: light-dark(#bb4d27, #e4876b);
+  --duel-gpt: light-dark(#149b72, #46d3a7);
+  --duel-on-claude: light-dark(#ffffff, #000000);
+  --duel-on-gpt: #000000;
+}
+
+.match {
+  display: grid;
+  min-height: calc(100svh - var(--header-h) - var(--footer-h));
+  align-content: center;
+  padding-block: clamp(1rem, 2.8svh, 2.25rem) 0.5rem;
+}
+
+.duel {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.duel-words {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.duel-words .headline {
+  font-size: clamp(1.75rem, min(3.1vw, 5.4svh), 3rem);
+}
+
+.duel-words p {
+  max-width: 36rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.duel-arena {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The score stands over the floor, each player on the side where it starts. */
+.duel-scores {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.duel-scores > div {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.duel-scores > div:last-child {
+  flex-direction: row-reverse;
+}
+
+.duel-scores dt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.duel-scores dt::before {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0.375rem;
+  margin-right: 0.625rem;
+  background: var(--duel-claude);
+  content: "";
+  vertical-align: 0.15em;
+  forced-color-adjust: none;
+}
+
+.duel-scores dt[data-bot="gpt"]::before {
+  background: var(--duel-gpt);
+}
+
+.duel-scores dd {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.duel-scores b {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.duel-board {
+  position: relative;
+}
+
+.duel-board::before {
+  display: block;
+  aspect-ratio: 31 / 17;
+  content: "";
+}
+
+.duel-board:focus-visible {
+  outline: none;
+}
+
+.duel-board:focus-visible::before {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.duel-board canvas,
+.duel-plot canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Play, one move at a time, and where the match is. */
+.duel-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.duel-bar > div {
+  margin-left: 0.5rem;
+}
+
+.duel-bar > div .small {
+  line-height: 1.375rem;
+}
+
+.duel-bar .duel-play {
+  min-width: 8.5rem;
+  padding-inline: 1rem 1.25rem;
+}
+
+.duel-caption {
+  margin-left: auto;
+}
+
+.duel-clock {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.duel-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.duel-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.duel-tool {
+  display: grid;
+  width: 2.875rem;
+  height: 2.875rem;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--br-2);
+  touch-action: manipulation;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .duel-tool:hover {
+    border-color: var(--text-3);
+    background: var(--surface-2);
+  }
+}
+
+.duel-tool:active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.duel-tool:is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--line-strong);
+  cursor: default;
+}
+
+/* The scrubber, and on a high screen the room of both bots over the whole match.
+   The range input lies on it for the keyboard, and the drawing shows its focus.
+   The margins hold half of the knob. */
+.duel-time {
+  position: relative;
+  height: 2.75rem;
+  margin-inline: -10px;
+}
+
+.duel-plot {
+  position: absolute;
+  inset: 0;
+  padding-left: 10px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.duel-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The story of the match. Each line also takes the match to its move. */
+.duel-moment {
+  display: grid;
+  width: 100%;
+  padding-block: clamp(0.3125rem, 0.95svh, 0.5625rem);
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 0.9375rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  line-height: 1.45;
+  text-align: left;
+  transition: color var(--fast) var(--ease);
+}
+
+.duel-moment b {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.68;
+}
+
+.duel-moment[aria-current="true"],
+.duel:not([data-ready]) .duel-moment {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .duel-moment:hover {
+    color: var(--text);
+  }
+}
+
+/* Taking over the first trail. */
+.duel-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.duel-invite .heading,
+.duel-steer .heading {
+  font-size: 1.1875rem;
+}
+
+.duel-steer {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.duel-news {
+  min-height: 3em;
+  margin-top: -0.5rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.duel-pad {
+  display: grid;
+  max-width: 24rem;
+  user-select: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.duel-pad .duel-tool {
+  width: 100%;
+}
+
+.duel-pad [data-way="u"] {
+  grid-column: 2;
+}
+
+.duel-pad [data-way="l"] {
+  grid-column: 1;
+}
+
+.duel-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.duel-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .duel-touch {
+    display: block;
+  }
+
+  .duel-keys {
+    display: none;
+  }
+}
+
+/* A swipe on the floor steers, so it must not scroll the page while driving. */
+[data-mode="drive"] .duel-board {
+  touch-action: none;
+}
+
+[data-mode="drive"] .duel-plot {
+  cursor: default;
+}
+
+[data-mode="drive"] :is(.duel-bar button, .duel-story, .duel-invite) {
+  display: none;
+}
+
+/* The key of the drawing, in the note under the floor. */
+.duel-key {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.duel-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The still picture for visitors without JavaScript, and the key of the drawing.
+   Both are drawn with the same few pens. */
+.duel-still {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-width: 0.45;
+}
+
+/* The still picture has no ring that is still to close. */
+.duel[data-ready] .duel-still,
+.duel:not([data-ready]) .duel-coming {
+  display: none;
+}
+
+.duel-key svg {
+  width: 2.5rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+}
+
+.duel-a {
+  color: var(--duel-claude);
+}
+
+.duel-b {
+  color: var(--duel-gpt);
+}
+
+.duel-shade {
+  fill: currentColor;
+  opacity: 0.17;
+}
+
+.duel-key .duel-shade {
+  fill-opacity: 0.17;
+  opacity: 1;
+  stroke: currentColor;
+}
+
+.duel-faint {
+  stroke: var(--line-strong);
+}
+
+.duel-plain {
+  stroke: var(--text-3);
+}
+
+.duel-edge {
+  stroke: var(--text-2);
+  stroke-width: 0.6;
+}
+
+.duel-trail {
+  stroke: currentColor;
+  stroke-linejoin: bevel;
+  stroke-width: 4.2;
+}
+
+.duel-dots {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+
+.duel-key .duel-dots {
+  stroke-width: 3;
+}
+
+.duel-notch {
+  stroke: var(--bg);
+  stroke-width: 0.55;
+}
+
+.duel-key .duel-notch {
+  stroke-width: 1.5;
+}
+
+.duel-head {
+  fill: currentColor;
+  stroke: var(--text);
+  stroke-width: 0.7;
+}
+
+.duel-paper {
+  fill: var(--bg);
+}
+
+/* The labels only show where the picture is wide enough to read them. */
+.duel-text {
+  fill: var(--text);
+  font: 500 5.2px var(--font-mono);
+  text-anchor: middle;
+}
+
+.duel-text .duel-start {
+  font-family: var(--font);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3;
+  text-anchor: start;
+}
+
+/* On a small screen the story shows the line of the present move. */
+@media (max-width: 63.99rem), (max-height: 35.99rem) {
+  .duel[data-ready] li:has(.duel-moment[aria-current="false"]),
+  .duel[data-ready] .duel-story > .small,
+  .duel-caption,
+  [data-mode="drive"] .duel-time {
+    display: none;
+  }
+
+  .duel-moment {
+    min-height: 3.375rem;
+    align-content: center;
+    color: var(--text);
+  }
+}
+
+@media (max-width: 40rem) {
+  .duel,
+  .duel-arena {
+    gap: 0.625rem;
+  }
+
+  .duel-invite {
+    column-gap: 0.5rem;
+  }
+
+  .duel-scores > div:last-child {
+    text-align: right;
+  }
+
+  .duel-scores > div {
+    display: block;
+  }
+
+  .duel-tool {
+    width: 2.75rem;
+  }
+
+  .duel-invite .heading {
+    font-size: 1rem;
+  }
+
+  .duel-invite .button {
+    padding-inline: 0.875rem;
+  }
+
+  .duel-bar .duel-play {
+    min-width: 7.5rem;
+    padding-inline: 0.75rem 1rem;
+  }
+
+  .duel-clock {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .duel-bar > div .small,
+  .duel-dash {
+    display: none;
+  }
+
+  .duel-text {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .duel-bar .duel-play {
+    min-width: 6.75rem;
+    padding-inline: 0.625rem 0.75rem;
+  }
+
+  .duel-bar > div {
+    margin-left: 0.25rem;
+  }
+
+  .duel-clock {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 36rem), (min-width: 40rem) and (max-height: 35.99rem) {
+  .duel {
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    grid-template: "words arena" auto "story arena" 1fr "invite arena" auto "foot foot" auto / minmax(0, 39fr) minmax(0, 61fr);
+  }
+
+  .duel-words {
+    grid-area: words;
+  }
+
+  /* The floor is as wide as its column, unless the screen is too low for that. */
+  .duel-arena {
+    --chart: 2.75rem;
+
+    width: min(100%, max(26rem, (100svh - var(--header-h) - var(--footer-h) - 12.75rem - var(--chart)) * 31 / 17));
+    align-content: start;
+    grid-area: arena;
+    justify-self: end;
+  }
+
+  .duel-story {
+    align-self: end;
+    grid-area: story;
+  }
+
+  .duel-invite {
+    grid-area: invite;
+  }
+
+  .duel-steer {
+    align-self: end;
+    grid-area: 2 / 1 / 4;
+  }
+
+  .duel-pad {
+    max-width: none;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .duel-pad .duel-tool:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .duel > .stage__foot {
+    grid-area: foot;
+  }
+}
+
+/* A phone on its side has no room for the menu, the floor and the footer at once. */
+@media (min-width: 40rem) and (max-height: 35.99rem) {
+  .duel-arena {
+    width: min(100%, max(20rem, (100svh - var(--header-h) - 7rem) * 31 / 17));
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 54rem) {
+  .duel-arena {
+    --chart: 7.25rem;
+  }
+
+  .duel-time {
+    height: 7.25rem;
+    margin-left: -1.875rem;
+  }
+
+  .duel-plot {
+    padding-left: 1.875rem;
+  }
+}
+
+@media (max-height: 53.99rem) {
+  .duel-caption {
+    display: none;
+  }
+}
+
+/* On a small laptop the invitation takes one line and each name stays on one. */
+@media (min-width: 64rem) and (max-width: 79.99rem), (min-width: 64rem) and (max-height: 47.99rem) {
+  .duel-scores > div {
+    gap: 0.625rem;
+  }
+
+  .duel-scores dt {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .duel-scores dt::before {
+    width: 1rem;
+    margin-right: 0.5rem;
+  }
+
+  .duel-moment {
+    font-size: 0.875rem;
+    padding-block: clamp(0.25rem, 0.78svh, 0.5rem);
+  }
+
+  .duel-invite {
+    column-gap: 0.5rem;
+  }
+
+  .duel-invite .heading {
+    font-size: 1rem;
+  }
+
+  .duel-invite .button {
+    padding-inline: 0.875rem;
+  }
+}

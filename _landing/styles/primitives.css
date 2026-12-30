@@ -1,0 +1,185 @@
+/* Small building blocks shared by every page. Add a missing style here
+   instead of writing a one-off inside a section. */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max-w) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap, var(--sp-3) var(--sp-5));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--br-2);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* The headline pair used across the site. The strong line states the thing,
+   the serif line under it adds the human part. */
+.headline {
+  font-family: var(--font-heading);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.headline em {
+  display: block;
+  color: var(--text-3);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lead {
+  max-width: 37em;
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.small {
+  color: var(--text-3);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* Numbers and labels that belong to a drawing. */
+.data {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 0 1.375rem;
+  border: 1px solid transparent;
+  border-radius: var(--br-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.button-light {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.button-dark {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+/* Only for a mouse, because after a tap the grey would stay and look switched off. */
+@media (hover: hover) {
+  .button-light:hover {
+    background: var(--text-2);
+  }
+
+  .button-dark:hover {
+    border-color: var(--text-3);
+    background: var(--surface-2);
+  }
+}
+
+.text-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--fast) var(--ease);
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* A line for the terminal with its copy button. */
+.command {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--br-2);
+}
+
+.command code {
+  min-width: 0;
+  padding: 0.5rem 0 0.5rem 0.875rem;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* A long command breaks after the slash and not inside a name. */
+.command code span {
+  display: inline-block;
+}
+
+.command button {
+  min-height: 2.5rem;
+  margin-inline-start: auto;
+  padding-inline: 0.875rem;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.command button:hover {
+  color: var(--text);
+}
+
+@media (scripting: none) {
+  [data-copy] {
+    display: none;
+  }
+}

@@ -1,0 +1,355 @@
+/* A mountain cut open, with two machines that dig towards each other. */
+
+/* --desk is the height of the desk with its shortest words. The picture gets the
+   rest of the screen and keeps its size, so the lamps stay where they are when a
+   longer answer needs more lines. */
+.tunnel {
+  --pad: clamp(0.875rem, 2.2svh, 1.5rem);
+  --desk: calc(7.375rem + 2 * var(--pad));
+
+  grid-template-rows: minmax(calc(max(38rem, 100svh - var(--header-h)) - var(--desk)), auto) minmax(auto, 1fr);
+}
+
+.tunnel__view {
+  --focus: 50% 100%;
+}
+
+.tunnel__view.is-near {
+  cursor: grab;
+}
+
+.tunnel__view.is-held {
+  cursor: grabbing;
+}
+
+/* The names ride under the machines. The script moves them. */
+.tunnel__name {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: none;
+  padding: 0 0.4375rem;
+  border-radius: var(--br-1);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease);
+  white-space: nowrap;
+}
+
+.scene[data-live] .tunnel__name {
+  display: block;
+}
+
+.tunnel__name.is-gone {
+  opacity: 0;
+}
+
+/* The lamps are part of the picture. The buttons over them add a ring and a number. */
+.tunnel__lamp {
+  position: absolute;
+  z-index: 2;
+  width: min(2.75rem, 10.5vw);
+  height: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.tunnel__lamp:disabled {
+  pointer-events: none;
+}
+
+.tunnel__lamp::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 2px solid var(--copper);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(0 0 0 / 35%);
+  content: "";
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.5);
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.tunnel__lamp span {
+  position: absolute;
+  top: -0.8125rem;
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--copper);
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  opacity: 0;
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity var(--slow) var(--ease), background-color var(--fast) var(--ease);
+}
+
+/* A lamp that only one side has seen gets a thin ring. */
+.tunnel__lamp:enabled::after {
+  opacity: 0.6;
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+.is-ready .tunnel__lamp::after,
+.tunnel__lamp:hover::after,
+.tunnel__lamp:focus-visible::after,
+.tunnel__lamp[aria-pressed="true"]::after {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.is-ready .tunnel__lamp span {
+  opacity: 1;
+}
+
+.tunnel__lamp:hover::after,
+.tunnel__lamp:focus-visible::after,
+.tunnel__lamp[aria-pressed="true"]::after {
+  border-color: #fff;
+}
+
+.tunnel__lamp[aria-pressed="true"] span {
+  background: #fff;
+}
+
+.tunnel__lamp:focus-visible {
+  outline: 0;
+}
+
+.tunnel__lamp:focus-visible::after {
+  outline: 2px solid #000;
+}
+
+.tunnel__desk {
+  display: grid;
+  align-items: start;
+  gap: 0.625rem clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.tunnel__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.tunnel__controls .button {
+  min-width: 12.25rem;
+}
+
+.tunnel__hand,
+.tunnel__pick {
+  width: 15.25rem;
+}
+
+.tunnel__hand {
+  display: grid;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.tunnel__hand input {
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--ground);
+}
+
+.tunnel__pick {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: -0.25rem;
+}
+
+.tunnel__hand[hidden],
+.tunnel__pick[hidden] {
+  display: none;
+}
+
+/* The circle is smaller than the place that can be pressed. */
+.tunnel__number {
+  position: relative;
+  z-index: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: color var(--fast) var(--ease);
+}
+
+.tunnel__number::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.1875rem;
+  border: 2px solid var(--ground);
+  border-radius: 50%;
+  content: "";
+  transition: background-color var(--fast) var(--ease);
+}
+
+.tunnel__number:hover::before {
+  background: var(--surface-2);
+}
+
+.tunnel__number[aria-pressed="true"] {
+  color: var(--bg);
+}
+
+.tunnel__number[aria-pressed="true"]::before {
+  background: var(--ground);
+}
+
+/* Two lines of room, so that nothing jumps when the words change. */
+.tunnel__answer {
+  min-height: 3em;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.tunnel__answer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tunnel__source,
+.tunnel__list,
+.tunnel__desk .stage__foot {
+  grid-column: 1 / -1;
+}
+
+.tunnel__source {
+  font-size: 0.8125rem;
+}
+
+/* Five plain lines for visitors without scripts. */
+.tunnel__list {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.25rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  list-style: decimal;
+}
+
+@media (scripting: enabled) {
+  .tunnel__list {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .tunnel__controls,
+  .tunnel__answer {
+    display: none;
+  }
+}
+
+/* The answer and the small line need one more row each. */
+@media (max-width: 77rem) {
+  .tunnel {
+    --desk: calc(10.125rem + 2 * var(--pad));
+  }
+
+  .tunnel__answer {
+    min-height: 4.5em;
+  }
+}
+
+@media (max-width: 60rem) {
+  .tunnel {
+    --desk: calc(12.125rem + 2 * var(--pad));
+  }
+
+  .tunnel__desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tunnel__answer {
+    min-height: 3em;
+  }
+}
+
+/* On a phone both controls stand in one row, and the picture is so high that the
+   words always end above the trees. */
+@media (max-width: 30rem) {
+  .tunnel {
+    --desk: calc(17.375rem + 2 * var(--pad));
+  }
+
+  .tunnel__answer {
+    min-height: 6em;
+  }
+
+  /* The question stays in one line. */
+  .tunnel .headline {
+    font-size: min(2rem, 8.2vw);
+  }
+
+  .tunnel .stage__text {
+    padding-bottom: 50vw;
+  }
+
+  /* So the three links stay in one row. */
+  .tunnel .stage__foot {
+    gap: 0.5rem 1.125rem;
+  }
+
+  .tunnel__controls {
+    gap: 0.75rem;
+  }
+
+  .tunnel__controls .button {
+    min-width: 11.75rem;
+    padding-inline: 1rem;
+  }
+
+  .tunnel__controls:has(.tunnel__pick:not([hidden])) {
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .tunnel__controls:has(.tunnel__pick:not([hidden])) .button {
+    min-width: 0;
+  }
+
+  .tunnel__hand {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .tunnel__pick {
+    width: auto;
+  }
+
+  .tunnel__number {
+    flex: 0 0 2.75rem;
+  }
+}
+
+/* A phone on its side is low, so the answer stands beside the controls. */
+@media (max-width: 60rem) and (max-height: 30rem) {
+  .tunnel__desk {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .tunnel__controls {
+    display: grid;
+  }
+}

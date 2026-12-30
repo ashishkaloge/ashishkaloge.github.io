@@ -1,0 +1,132 @@
+/* One palette for two themes. light-dark() follows the device until a saved
+   choice sets data-theme (see theme-init.js). The page itself stays black and
+   white, so colour comes from the results it shows. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+/* System fonts scaled to the measured width of the web fonts, so lines break
+   in the same place before and after the fonts arrive. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 400 600;
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 107%;
+  ascent-override: 90.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  font-weight: 500 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold");
+  size-adjust: 101.8%;
+  ascent-override: 102%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #000000);
+  --surface: light-dark(#f7f7f6, #0b0b0b);
+  --surface-2: light-dark(#efefed, #151515);
+  --line: light-dark(#e3e3e0, #1f1f1f);
+  --line-strong: light-dark(#c6c6c2, #383838);
+  --text: light-dark(#111111, #f4f4f2);
+  --text-2: light-dark(#474744, #bababa);
+  --text-3: light-dark(#696965, #8d8d8a);
+
+  /* Drawing colours. Each one means the same thing in every figure. */
+  --ground: light-dark(#a35a2a, #d9915f);
+  --ground-strong: light-dark(#7a3c14, #ffb78a);
+  --water: light-dark(#2f6ea6, #7db4e6);
+  --tension: light-dark(#1d5fc2, #6fabff);
+  --compression: light-dark(#c2391f, #ff7f66);
+  --sound: light-dark(#1c7448, #62d39b);
+
+  /* The stripe of the train. In a picture it marks the one thing to move. */
+  --copper: #e8975f;
+
+  --font: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", var(--font);
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-display: clamp(2.75rem, 7.4vw, 7rem);
+  --fs-title: clamp(2.125rem, 4.9vw, 4.5rem);
+  --fs-heading: clamp(1.3rem, 1.9vw, 1.7rem);
+  --fs-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  --br-1: 0.25rem;
+  --br-2: 0.5rem;
+  --br-3: 0.875rem;
+
+  --max-w: 1440px;
+  --gutter: clamp(1.125rem, 3.2vw, 3rem);
+  --header-h: 4rem;
+  --footer-h: 5rem;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 160ms;
+  --slow: 420ms;
+}
+
+/* The footer takes three lines on a phone. */
+@media (max-width: 56rem) {
+  :root {
+    --footer-h: 8.5rem;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* High contrast colours come from the device, so its own choice of light or dark
+   has to win over the saved one. */
+@media (forced-colors: active) {
+  :root[data-theme] {
+    color-scheme: light dark;
+  }
+}

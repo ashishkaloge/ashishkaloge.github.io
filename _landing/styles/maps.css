@@ -1,0 +1,670 @@
+/* City posters from Map Design. The strip on the home page, the wall on the
+   Maps page, the lens that follows the mouse and the full screen viewer. */
+
+/* One poster. The paper colour of its theme shows until the picture arrives,
+   and a hairline keeps black paper apart from the black page. */
+.maps-poster {
+  position: relative;
+  display: block;
+  overflow: clip;
+  background: var(--paper);
+  aspect-ratio: 3 / 4;
+}
+
+.maps-poster::after {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.maps-poster img {
+  width: 100%;
+  height: 100%;
+}
+
+.maps-poster[data-lens] {
+  cursor: none;
+}
+
+/* The poster is in the viewer now, so its place on the page is empty. */
+.maps-poster[data-out] {
+  visibility: hidden;
+}
+
+/* The names stay quiet and the values speak, because the values are what a
+   person types. */
+.maps-line {
+  display: block;
+  margin-top: var(--sp-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* An entry wraps as one piece. Only an entry wider than its column breaks, after
+   the name. */
+.maps-line span {
+  display: inline-block;
+}
+
+.maps-line b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.maps-credit {
+  margin-top: var(--sp-2);
+}
+
+.maps-credit a {
+  display: inline-block;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.maps-credit a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+/* A square button with a drawn sign. */
+.maps-key {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  color: var(--text);
+  place-items: center;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.maps-key svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.maps-key:hover {
+  background: var(--surface-2);
+}
+
+.maps-key[aria-disabled="true"] {
+  background: none;
+  color: var(--line-strong);
+  cursor: default;
+}
+
+/* ---- The town on the home page. One poster at a time beside the line that made
+   it, and the edge of the screen cuts the next one. */
+.town {
+  overflow: clip;
+}
+
+.town__room {
+  --tall: clamp(16rem, 100svh - var(--header-h) - 26.5rem, 34rem);
+
+  display: grid;
+  align-content: start;
+  gap: clamp(0.625rem, 1.6svh, 1.25rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.town__line {
+  min-height: 2lh;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.town__cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.town__cities a {
+  display: inline-block;
+  padding-block: 0.1875rem;
+  color: var(--text-3);
+  text-decoration: none;
+}
+
+.town__cities a:hover {
+  color: var(--text);
+}
+
+.town__cities a[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--ground);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.town__posters {
+  display: flex;
+  gap: clamp(0.875rem, 2.4vw, 2.25rem);
+  margin-inline-end: calc(var(--gutter) * -1);
+}
+
+.town__print {
+  display: grid;
+  width: calc(var(--tall) * 3 / 4);
+  flex: none;
+  touch-action: pan-y;
+}
+
+.town__print > a {
+  grid-area: 1 / 1;
+}
+
+/* A new poster comes out from top to bottom over the one before it. */
+.town__print > [data-fresh] {
+  z-index: 1;
+  clip-path: inset(0 0 calc(100% - var(--out, 0) * 100%));
+}
+
+.town__after {
+  overflow: clip;
+  min-width: 0;
+  flex: 1;
+}
+
+.town__after:hover img {
+  translate: -0.375rem;
+}
+
+.town__after img {
+  width: calc(var(--tall) * 3 / 4);
+  max-width: none;
+  height: var(--tall);
+  transition: translate var(--fast) var(--ease);
+}
+
+/* On a phone the words take less room, so that the poster fits the same screen. */
+@media (max-width: 40rem) {
+  .town .stage__text {
+    gap: 0.625rem;
+    padding-top: 1rem;
+  }
+
+  .town .lead {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .town__cities a {
+    padding-block: 0.0625rem;
+  }
+
+  .town__source {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 36rem) {
+  .town__room {
+    --tall: min(100svh - var(--header-h) - 4.75rem, 53vw);
+
+    align-items: start;
+    column-gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .town__cities {
+    display: grid;
+    gap: 0 2.5rem;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, auto);
+  }
+
+  .town__posters {
+    padding-top: 1rem;
+    margin-inline-end: calc(-1 * max(var(--gutter), (100vw - var(--max-w)) / 2));
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .town__after {
+    width: clamp(5rem, 9vw, 11rem);
+    flex: none;
+  }
+}
+
+@media (min-width: 95rem) {
+  .town__after {
+    width: calc((100vw - var(--max-w)) / 2 + 6rem);
+  }
+}
+
+/* A scale bar with --parts equal parts, black and white in turn. */
+.maps-bar {
+  --part: calc(100% / var(--parts));
+
+  display: block;
+  height: 0.5rem;
+  border: 1px solid var(--text);
+  background: repeating-linear-gradient(90deg, var(--text) 0 var(--part), transparent var(--part) calc(var(--part) * 2));
+}
+
+/* ---- Wall. Every poster hangs at the same scale. --km is the length of one
+   kilometre. A row is 30 km wide at most on a phone, and 58 km on a wide screen,
+   where the height of the screen has a say too. */
+.wall {
+  --row: calc(100vw - 2 * var(--gutter));
+  --km: min((var(--row) - 1.5rem) / 30, max(9.25px, (100svh - var(--header-h) - 2 * var(--pad) - 21rem) / 40));
+  --gap: calc((var(--row) - 30 * var(--km)) / 3 - 0.5px);
+
+  display: grid;
+  gap: 0.75rem;
+}
+
+.wall__words {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: clamp(0.625rem, 1.8svh, 1.25rem);
+  color: var(--text-2);
+}
+
+.wall__words .headline {
+  color: var(--text);
+}
+
+@media (max-width: 40rem) {
+  .wall__words {
+    font-size: 0.9375rem;
+  }
+}
+
+.wall__line {
+  display: none;
+}
+
+.wall__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.625rem var(--gap);
+}
+
+.wall figure {
+  width: calc(var(--across) * var(--km));
+}
+
+.wall figcaption {
+  margin-top: 0.25rem;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.wall__scale {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wall__scale .maps-bar {
+  width: calc(5 * var(--km));
+}
+
+.wall .maps-credit {
+  margin: 0;
+}
+
+@media (min-width: 64rem) and (min-height: 36rem) {
+  .wall {
+    --gap: clamp(0.875rem, 1.25vw, 1.25rem);
+    --km: min((min(100vw - 2 * var(--gutter), var(--max-w)) - 6 * var(--gap)) / 58, (100svh - var(--header-h) - 2 * var(--pad) - 7.75rem) / 29.34);
+
+    gap: clamp(0.75rem, 2svh, 1.5rem) 2.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .wall__row,
+  .wall .stage__foot {
+    grid-column: 1 / -1;
+  }
+
+  .wall__row--top {
+    flex-wrap: nowrap;
+    gap: var(--gap);
+    grid-column: 2;
+  }
+
+  .wall__words > p {
+    max-width: 38rem;
+  }
+
+  .wall__line {
+    display: block;
+  }
+
+  .wall figcaption {
+    margin-top: 0.375rem;
+    font-size: var(--fs-small);
+  }
+}
+
+/* ---- Lens */
+.maps-lens {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 230px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.maps-lens canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink), 0 0.75rem 2.5rem rgb(0 0 0 / 45%);
+}
+
+.maps-lens-label {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 50%;
+  display: grid;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.maps-lens[data-above] .maps-lens-label {
+  top: auto;
+  bottom: calc(100% + 0.75rem);
+}
+
+/* ---- Viewer */
+.maps-viewer {
+  position: fixed;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  inset: 0;
+  overflow: hidden;
+}
+
+.maps-viewer::backdrop {
+  background: none;
+}
+
+html:has(.maps-viewer[data-open]) {
+  overflow: hidden;
+}
+
+.maps-stage {
+  position: absolute;
+  cursor: crosshair;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.maps-stage:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The script draws the focus on the frame of the sheet. */
+.maps-viewer[data-framed] .maps-stage:focus-visible {
+  outline: none;
+}
+
+.maps-viewer[data-held] .maps-stage {
+  cursor: grabbing;
+}
+
+.maps-close,
+.maps-sheet {
+  position: absolute;
+  right: 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity var(--slow) var(--ease);
+}
+
+.maps-viewer[data-open] .maps-close,
+.maps-viewer[data-open] .maps-sheet {
+  opacity: 1;
+}
+
+.maps-close {
+  top: 30px;
+}
+
+.maps-sheet {
+  bottom: 1rem;
+  width: 23rem;
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.maps-sheet > * + * {
+  border-top: 1px solid var(--line);
+}
+
+.maps-sheet-title {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4);
+}
+
+.maps-sheet-title h2 {
+  margin-right: auto;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.maps-sheet-title em {
+  display: block;
+  color: var(--text-3);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.maps-sheet-title .data {
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.maps-sheet-facts {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+}
+
+.maps-sheet-facts > div {
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.maps-sheet-facts > div + div {
+  min-width: 12.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.maps-sheet dt,
+.maps-sheet-line .small {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.maps-sheet dd {
+  white-space: nowrap;
+}
+
+.maps-sheet-scale {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.maps-sheet-scale > div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.maps-sheet-scale .maps-key:first-child {
+  border-right: 1px solid var(--line);
+}
+
+.maps-sheet-scale .maps-key:last-child {
+  border-left: 1px solid var(--line);
+}
+
+.maps-sheet-line {
+  display: grid;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-4);
+  grid-template-columns: 1fr max-content;
+}
+
+.maps-sheet-line .maps-line {
+  min-height: 3lh;
+  margin-top: var(--sp-1);
+  grid-column: 1 / -1;
+}
+
+.maps-sheet-foot {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: 0.8125rem;
+}
+
+.maps-sheet .maps-credit {
+  margin: 0;
+}
+
+.maps-help {
+  margin-top: var(--sp-1);
+}
+
+/* On a tall screen the title block runs along the foot of the sheet. */
+@media (max-width: 56rem) and (max-aspect-ratio: 1) {
+  .maps-close {
+    top: 0.5rem;
+    right: 0.5rem;
+    border-color: transparent;
+  }
+
+  .maps-sheet {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    border-width: 1px 0 0;
+  }
+
+  .maps-sheet-title {
+    padding-block: var(--sp-1);
+  }
+
+  .maps-sheet-title em {
+    display: inline;
+    margin-left: 0.25em;
+  }
+
+  .maps-sheet-foot {
+    padding-block: var(--sp-2) max(var(--sp-3), env(safe-area-inset-bottom));
+  }
+
+  .maps-help {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 56rem) and (max-aspect-ratio: 1) {
+  .maps-sheet {
+    display: grid;
+    grid-template:
+      "title scale" auto
+      "facts line" auto
+      "foot line" 1fr / 1fr 1fr;
+  }
+
+  .maps-sheet-title {
+    grid-area: title;
+  }
+
+  .maps-sheet-facts {
+    grid-area: facts;
+  }
+
+  .maps-sheet .maps-sheet-scale {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    grid-area: scale;
+  }
+
+  .maps-sheet-line {
+    border-left: 1px solid var(--line);
+    grid-area: line;
+  }
+
+  .maps-sheet-foot {
+    grid-area: foot;
+  }
+}
+
+/* On a sideways phone the sheet stands beside the close button and uses the full height. */
+@media (max-height: 30rem) and (min-width: 40rem) {
+  .maps-close {
+    top: 1rem;
+  }
+
+  .maps-sheet {
+    right: 4.75rem;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .maps-help {
+    display: none;
+  }
+
+  .maps-sheet-foot {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+  }
+}
+
+/* A finger needs more room than the words of a small link. */
+@media (pointer: coarse) {
+  .maps-credit a {
+    padding-block: 0.3125rem;
+  }
+
+  .maps-sheet-line button {
+    min-height: 1.75rem;
+  }
+}
