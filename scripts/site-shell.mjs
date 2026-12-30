@@ -130,8 +130,8 @@ export function head(page) {
   ].join("\n");
 }
 
-// A triangle with a dot marks a survey control station on a map.
-const MARK = `<svg class="site-mark__sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21.5 20h-19z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="14.4" r="1.9" fill="currentColor"/></svg>`;
+// The site icon. It is the letter A drawn as the tower of a cable bridge, with the deck as its crossbar.
+const mark = (base) => `<img class="site-mark__sign" src="${base}_landing/assets/favicon.svg" width="28" height="28" alt="">`;
 
 const THEME_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>`;
 
@@ -146,7 +146,7 @@ export function header(page) {
   return `<a class="skip-link" href="#main">Skip to the content</a>
 <header class="site-header">
   <div class="container site-header__row">
-    <a class="site-mark" href="${base}"${home}>${MARK}<span>Ashish Kaloge</span></a>
+    <a class="site-mark" href="${base}"${home}>${mark(base)}<span>Ashish Kaloge</span></a>
     <nav class="site-nav" aria-label="Main">${links}</nav>
     <button class="theme-toggle" type="button" data-theme-toggle hidden>${THEME_ICON}</button>
   </div>

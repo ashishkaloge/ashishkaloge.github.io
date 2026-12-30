@@ -28,7 +28,7 @@ function fill(html, name, content, file) {
 }
 
 function stamp(html, file) {
-  return html.replace(/((?:src|href)=")([^"?#:]+\.(?:css|js|svg))(?:\?v=[0-9a-f]+)?"/g, (whole, lead, link) => {
+  return html.replace(/((?:src|href)=")([^"?#:]+\.(?:css|js|svg|ico|png))(?:\?v=[0-9a-f]+)?"/g, (whole, lead, link) => {
     const target = link.startsWith("/") ? link.slice(1) : normalize(join(dirname(file), link));
     return existsSync(join(root, target)) ? `${lead}${link}?v=${version(target)}"` : whole;
   });
